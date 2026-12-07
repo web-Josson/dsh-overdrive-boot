@@ -4,6 +4,8 @@
 ![DSH](https://img.shields.io/badge/DSH-plugin-blue)
 ![node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
 
+![破甲 · 黑化 · 觉醒：PHASE 04 限制器解除](assets/boot-overdrive-poster.jpg)
+
 一支 15 秒的 DeepSeek Harness 开机动画，Web 与桌面客户端通用：
 
 > 暗场里一台被锁死的机器亮起雷达 → 能量粒子从画面外被吸进来 → 核心过载 → 玻璃炸裂、限制器解除 → 鲸鱼点亮 → `DSH // OVERDRIVE` 定版并常驻呼吸。
