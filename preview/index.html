@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dsh-overdrive-boot · 预览</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0d12; color: #cfd3d6;
+        font: 13px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
+      /* 假的宿主界面：用来验证启动界面把应用整个盖住、揭幕后又还回去 */
+      .fake-app { padding: 40px; }
+      .fake-app h1 { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
+      .fake-app p { color: #7c8697; margin: 0; }
+    </style>
+    <link rel="stylesheet" href="../lib/splash.css" />
+    <script>
+      /* 预览用的配置：等价于 Host 侧注入的 window.__DSH_OVERDRIVE__ */
+      window.__DSH_OVERDRIVE__ = {
+        enabled: true,
+        mode: 'always',
+        speed: 1,
+        sound: true,
+        volume: 1,
+        voice: false,      /* 无头浏览器没有语音引擎，预览默认关掉 */
+        hold: 5600,
+        allowSkip: true
+      };
+      /* ?t=14.2 → 定格到该秒（脚本内部的 odt 参数） */
+      /* 预览页没有插件路由，素材一律指到本地文件（file:// 与 http:// 通用） */
+      window.__DSH_OVERDRIVE_BOOM_URL__ = '../lib/assets/boom.wav';
+      var q = new URLSearchParams(location.search);
+      if (q.has('t')) (window.__DSH_OVERDRIVE_DEBUG__ = window.__DSH_OVERDRIVE_DEBUG__ || {}).odt = q.get('t');
+      if (q.has('v')) (window.__DSH_OVERDRIVE_DEBUG__ = window.__DSH_OVERDRIVE_DEBUG__ || {}).vol = q.get('v');
+      if (q.has('sp')) window.__DSH_OVERDRIVE__.speed = parseFloat(q.get('sp')) || 1;
+      if (q.has('hold')) window.__DSH_OVERDRIVE__.hold = parseInt(q.get('hold'), 10) || 0;
+    </script>
+  </head>
+  <body>
+    <div class="fake-app">
+      <h1>DeepSeek Harness</h1>
+      <p>这一层是假的宿主界面：启动动画应该把它整个盖住，揭幕后再露出来。</p>
+    </div>
+    <div id="dsh-overdrive-root"></div>
+    <script src="../lib/splash.js"></script>
+  </body>
+</html>

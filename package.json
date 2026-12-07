@@ -1,0 +1,48 @@
+{
+  "name": "dsh-overdrive-boot",
+  "version": "1.2.0",
+  "description": "DeepSeek Harness 开机动画「破甲 · 黑化 · 觉醒」：15 秒全屏电影级启动序列 —— 星云背景 + 雷达扫描 → 能量粒子由外向内坍缩 → 核心过载 → 玻璃碎裂 + 第二爆 → 鲸鱼点亮 → DSH // OVERDRIVE 定版并常驻呼吸。全程序化 WebAudio 音效 + 英文女声旁白，第二爆为 1.416 秒真实素材（采样级卡点）。播放完自动揭幕进主界面，可 SKIP / Esc。web profile 与 DeepSeek Harness Desktop 桌面端通用，桌面端播放期间将 Windows 标题栏整层透明化，结束后还原。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek-harness-desktop",
+    "startup",
+    "splash",
+    "boot-animation",
+    "overdrive"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "preview/index.html",
+    "打开预览.cmd",
+    "安装.cmd",
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "author": "陈培东"
+}
